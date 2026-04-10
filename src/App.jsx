@@ -1,21 +1,7 @@
-import { NavLink, Outlet, useNavigation, useLocation } from "react-router";
+import { Outlet, useNavigation, useLocation } from "react-router";
+import { AuthStatus } from "./components";
 
 import "./App.css";
-
-const EXCLUDES_PATH = ["/heroes", "/locations", "/episodes"];
-
-const ExtendedLink = ({ to, children }) => (
-	<NavLink
-		style={({ isActive }) => {
-			if (isActive) {
-				return { color: "red" };
-			}
-		}}
-		to={to}
-	>
-		{children}
-	</NavLink>
-);
 
 function Spinner() {
 	return <div>Загрузка...</div>;
@@ -43,20 +29,8 @@ function App() {
 
 	return (
 		<>
-			<ul>
-				<li>
-					<ExtendedLink to="/">Главная</ExtendedLink>
-				</li>
-				<li>
-					<ExtendedLink to="heroes">Герои</ExtendedLink>
-				</li>
-				<li>
-					<ExtendedLink to="locations">Локации</ExtendedLink>
-				</li>
-				<li>
-					<ExtendedLink to="episodes">Эпизоды</ExtendedLink>
-				</li>
-			</ul>
+			<h1>Добро пожаловать на сайт Рика и Морти!</h1>
+			<AuthStatus />
 			{showGlobalSpinner ? <Spinner /> : <Outlet />}
 		</>
 	);

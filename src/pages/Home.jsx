@@ -1,3 +1,36 @@
+import { NavLink, Outlet } from "react-router";
+
+const ExtendedLink = ({ to, children }) => (
+	<NavLink
+		style={({ isActive }) => {
+			if (isActive) {
+				return { color: "red" };
+			}
+		}}
+		to={to}
+	>
+		{children}
+	</NavLink>
+);
+
 export const Home = () => {
-	return <h1>Добро пожаловать на сайт Рика и Морти!</h1>;
+	return (
+		<>
+			<ul>
+				<li>
+					<ExtendedLink to="/">Главная</ExtendedLink>
+				</li>
+				<li>
+					<ExtendedLink to="heroes">Герои</ExtendedLink>
+				</li>
+				<li>
+					<ExtendedLink to="locations">Локации</ExtendedLink>
+				</li>
+				<li>
+					<ExtendedLink to="episodes">Эпизоды</ExtendedLink>
+				</li>
+			</ul>
+			<Outlet />
+		</>
+	);
 };
