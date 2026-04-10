@@ -1,10 +1,16 @@
 import { createBrowserRouter } from "react-router";
 import App from "./App";
-import { Episodes, Heroes, Home, Locations, NotFound } from "./pages";
-
-import { HeroPage } from "./pages/HeroPage";
-import { EpisodePage } from "./pages/EpisodePage";
-import { LocationPage } from "./pages/LocationPage";
+import {
+	EpisodePage,
+	Episodes,
+	Heroes,
+	HeroPage,
+	Home,
+	LocationPage,
+	Locations,
+	Login,
+	NotFound,
+} from "./pages";
 
 import { heroesLoader } from "./loaders/HeroesLoader";
 import { locationsLoader } from "./loaders/LocationsLoader";
@@ -13,6 +19,7 @@ import { episodesLoader } from "./loaders/EpisodesLoader";
 import { heroLoader } from "./loaders/HeroLoader";
 import { episodeLoader } from "./loaders/EpisodeLoader";
 import { locationLoader } from "./loaders/LocationLoader";
+import { PrivateRoute } from "./components";
 
 export const router = createBrowserRouter([
 	{
@@ -22,41 +29,58 @@ export const router = createBrowserRouter([
 		children: [
 			{
 				index: true,
-				element: <Home />,
+				element: (
+					<PrivateRoute>
+						<Home />
+					</PrivateRoute>
+				),
 			},
 			{
-				path: "heroes",
-				element: <Heroes />,
-				loader: heroesLoader,
+				path: "login",
+				element: <Login />,
+			},
+			{
+				element: (
+					<PrivateRoute>
+						<Home />
+					</PrivateRoute>
+				),
 				children: [
 					{
-						path: ":heroId",
-						element: <HeroPage />,
-						loader: heroLoader,
+						path: "heroes",
+						element: <Heroes />,
+						loader: heroesLoader,
+						children: [
+							{
+								path: ":heroId",
+								element: <HeroPage />,
+								loader: heroLoader,
+							},
+						],
 					},
-				],
-			},
-			{
-				path: "locations",
-				element: <Locations />,
-				loader: locationsLoader,
-				children: [
 					{
-						path: ":locationId",
-						element: <LocationPage />,
-						loader: locationLoader,
+						path: "locations",
+						element: <Locations />,
+						loader: locationsLoader,
+						children: [
+							{
+								path: ":locationId",
+								element: <LocationPage />,
+								loader: locationLoader,
+							},
+						],
 					},
-				],
-			},
-			{
-				path: "episodes",
-				element: <Episodes />,
-				loader: episodesLoader,
-				children: [
 					{
-						path: ":episodeId",
-						element: <EpisodePage />,
-						loader: episodeLoader,
+						path: "episodes",
+						element: <Episodes />,
+						loader: episodesLoader,
+						children: [
+							{
+								path: ":episodeId",
+								element: <EpisodePage />,
+								loader: episodeLoader,
+							},
+						],
 					},
 				],
 			},
